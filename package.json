@@ -1,0 +1,9 @@
+{
+    "name": "ai-virtual-staging-backend",
+    "version": "1.0.1",
+    "description": "Backend proxy for AI Virtual Staging (Gemini/Nano Banana)",
+    "main": "api/index.js",
+    "dependencies": {
+        "node-fetch": "^2.6.7"
+    }
+}
