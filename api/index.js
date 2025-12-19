@@ -140,7 +140,11 @@ export default async function handler(req, res) {
         }
 
     } catch (error) {
-        console.error('Proxy Error:', error);
-        return res.status(500).json({ error: 'Internal Server Error', message: error.message });
+        console.error('Proxy Error Full Stack:', error);
+        return res.status(500).json({
+            error: 'Backend Generation Failed',
+            details: error.message,
+            stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+        });
     }
 }
