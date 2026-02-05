@@ -52,12 +52,22 @@ export default async function handler(req, res) {
         // Convert base64 data URL to raw base64 if needed, or just send text if URL supported
         // Gemini API usually accepts inlineData for images
 
-        const roomBase64 = room_image.split(',')[1]; // Remove "data:image/jpeg;base64," prefix if present
+        // 1. Process Room Image (Data URL)
+        // Format: "data:image/png;base64,..."
+        const roomMimeMatch = room_image.match(/^data:(image\/[a-zA-Z+]+);base64,/);
+        const roomMimeType = roomMimeMatch ? roomMimeMatch[1] : "image/jpeg";
+        const roomBase64 = room_image.split(',')[1];
 
-        // Fetch product image to convert to base64 (since Gemini API often prefers inlineData for strict control)
+        // 2. Process Product Image (URL)
         let productBase64 = '';
+        let productMimeType = "image/jpeg";
         try {
             const prodResp = await fetch(product_image_url);
+            if (!prodResp.ok) throw new Error('Failed to fetch product image');
+
+            const contentType = prodResp.headers.get('content-type');
+            if (contentType) productMimeType = contentType;
+
             const prodBuffer = await prodResp.buffer();
             productBase64 = prodBuffer.toString('base64');
         } catch (e) {
@@ -72,22 +82,20 @@ export default async function handler(req, res) {
                         { text: prompt },
                         {
                             inline_data: {
-                                mime_type: "image/jpeg", // Assuming jpeg, or detect from uploads
+                                mime_type: roomMimeType,
                                 data: roomBase64
                             }
                         },
                         {
                             inline_data: {
-                                mime_type: "image/jpeg",
+                                mime_type: productMimeType,
                                 data: productBase64
                             }
                         }
                     ]
                 }
-            ],
-            generationConfig: {
-                response_mime_type: "image/jpeg" // Request image output if supported by model
-            }
+            ]
+            // generationConfig: { response_mime_type: "image/jpeg" } // Removed: Not supported by generateContent for image output
         };
 
         // NOTE: This endpoint usage assumes the model supports `generateContent` with image output.

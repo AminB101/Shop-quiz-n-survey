@@ -4,6 +4,7 @@
     "description": "Backend proxy for AI Virtual Staging (Gemini/Nano Banana)",
     "main": "api/index.js",
     "dependencies": {
-        "node-fetch": "^2.6.7"
+        "node-fetch": "^2.6.7",
+        "@google-cloud/retail": "^4.3.0"
     }
 }
