@@ -5,6 +5,7 @@
     "main": "api/index.js",
     "dependencies": {
         "node-fetch": "^2.6.7",
-        "@google-cloud/retail": "^4.3.0"
+        "@google-cloud/retail": "^4.3.0",
+        "googleapis": "^128.0.0"
     }
 }
