@@ -1,0 +1,62 @@
+{
+  "quiz": {
+    "title": "Find Your Perfect Style",
+    "subtitle": "Answer a few questions and we'll recommend products just for you",
+    "start_button": "Start Quiz",
+    "next_button": "Next",
+    "back_button": "Back",
+    "submit_button": "See My Recommendations",
+    "email_label": "Enter your email to save results (optional)",
+    "email_placeholder": "your@email.com",
+    "results_title": "Your Style Profile",
+    "results_subtitle": "We found products that match your style",
+    "no_results": "No matching products found. Try adjusting your answers.",
+    "loading": "Loading your recommendations...",
+    "error": "Something went wrong. Please try again.",
+    "view_product": "View",
+    "questions": [
+      {
+        "id": "style",
+        "text": "What interior design style appeals to you most?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Modern" },
+          { "id": "rustic", "label": "Rustic" },
+          { "id": "coastal", "label": "Coastal" },
+          { "id": "minimalist", "label": "Minimalist" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Scandinavian" },
+          { "id": "industrial", "label": "Industrial" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Which room are you decorating?",
+        "options": [
+          { "id": "living", "label": "Living Room" },
+          { "id": "bedroom", "label": "Bedroom" },
+          { "id": "kitchen", "label": "Kitchen" },
+          { "id": "office", "label": "Home Office" },
+          { "id": "bathroom", "label": "Bathroom" },
+          { "id": "entryway", "label": "Entryway" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "What is your budget?",
+        "options": [
+          { "id": "under-50", "label": "Under $50" },
+          { "id": "50-150", "label": "$50 – $150" },
+          { "id": "150-300", "label": "$150 – $300" },
+          { "id": "over-300", "label": "Over $300" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Quick Survey",
+    "submit_button": "Submit",
+    "thank_you": "Thank you for your feedback!",
+    "close_button": "Close"
+  }
+}

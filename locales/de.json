@@ -1,0 +1,62 @@
+{
+  "quiz": {
+    "title": "Finden Sie Ihren perfekten Stil",
+    "subtitle": "Beantworten Sie einige Fragen und wir empfehlen Ihnen passende Produkte",
+    "start_button": "Quiz starten",
+    "next_button": "Weiter",
+    "back_button": "Zurück",
+    "submit_button": "Meine Empfehlungen anzeigen",
+    "email_label": "E-Mail eingeben, um Ergebnisse zu speichern (optional)",
+    "email_placeholder": "ihre@email.de",
+    "results_title": "Ihr Stilprofil",
+    "results_subtitle": "Wir haben Produkte gefunden, die zu Ihrem Stil passen",
+    "no_results": "Keine passenden Produkte gefunden. Passen Sie Ihre Antworten an.",
+    "loading": "Ihre Empfehlungen werden geladen...",
+    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "view_product": "Ansehen",
+    "questions": [
+      {
+        "id": "style",
+        "text": "Welcher Einrichtungsstil spricht Sie am meisten an?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Modern" },
+          { "id": "rustic", "label": "Rustikal" },
+          { "id": "coastal", "label": "Küstenstil" },
+          { "id": "minimalist", "label": "Minimalistisch" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Skandinavisch" },
+          { "id": "industrial", "label": "Industrial" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Welches Zimmer richten Sie ein?",
+        "options": [
+          { "id": "living", "label": "Wohnzimmer" },
+          { "id": "bedroom", "label": "Schlafzimmer" },
+          { "id": "kitchen", "label": "Küche" },
+          { "id": "office", "label": "Homeoffice" },
+          { "id": "bathroom", "label": "Badezimmer" },
+          { "id": "entryway", "label": "Flur" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "Wie hoch ist Ihr Budget?",
+        "options": [
+          { "id": "under-50", "label": "Unter 50 €" },
+          { "id": "50-150", "label": "50 € – 150 €" },
+          { "id": "150-300", "label": "150 € – 300 €" },
+          { "id": "over-300", "label": "Über 300 €" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Kurze Umfrage",
+    "submit_button": "Absenden",
+    "thank_you": "Vielen Dank für Ihr Feedback!",
+    "close_button": "Schließen"
+  }
+}

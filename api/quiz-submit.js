@@ -43,7 +43,8 @@ export default async function handler(req, res) {
             answers,
             email,
             session_id,
-            timestamp
+            timestamp,
+            locale
         } = payload;
 
         if (!quiz_id || !store_domain || !answers) {
@@ -63,6 +64,7 @@ export default async function handler(req, res) {
                 quiz_profile: quizProfile,
                 email: email || null,
                 session_id: session_id || null,
+                locale: locale || null,
                 recommended_products: products.map(p => p.id),
                 created_at: timestamp || new Date().toISOString()
             }])

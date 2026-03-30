@@ -1,0 +1,62 @@
+{
+  "quiz": {
+    "title": "Trova il Tuo Stile Perfetto",
+    "subtitle": "Rispondi ad alcune domande e ti consiglieremo prodotti su misura per te",
+    "start_button": "Inizia il Quiz",
+    "next_button": "Avanti",
+    "back_button": "Indietro",
+    "submit_button": "Vedi i Miei Consigli",
+    "email_label": "Inserisci la tua email per salvare i risultati (opzionale)",
+    "email_placeholder": "tua@email.it",
+    "results_title": "Il Tuo Profilo di Stile",
+    "results_subtitle": "Abbiamo trovato prodotti in linea con il tuo stile",
+    "no_results": "Nessun prodotto corrispondente trovato. Prova a modificare le risposte.",
+    "loading": "Caricamento dei tuoi consigli...",
+    "error": "Qualcosa è andato storto. Riprova.",
+    "view_product": "Vedi",
+    "questions": [
+      {
+        "id": "style",
+        "text": "Quale stile di interior design ti attrae di più?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Moderno" },
+          { "id": "rustic", "label": "Rustico" },
+          { "id": "coastal", "label": "Costiero" },
+          { "id": "minimalist", "label": "Minimalista" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Scandinavo" },
+          { "id": "industrial", "label": "Industriale" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Quale stanza stai arredando?",
+        "options": [
+          { "id": "living", "label": "Soggiorno" },
+          { "id": "bedroom", "label": "Camera da letto" },
+          { "id": "kitchen", "label": "Cucina" },
+          { "id": "office", "label": "Ufficio in casa" },
+          { "id": "bathroom", "label": "Bagno" },
+          { "id": "entryway", "label": "Ingresso" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "Qual è il tuo budget?",
+        "options": [
+          { "id": "under-50", "label": "Meno di 50 €" },
+          { "id": "50-150", "label": "50 € – 150 €" },
+          { "id": "150-300", "label": "150 € – 300 €" },
+          { "id": "over-300", "label": "Più di 300 €" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Sondaggio Rapido",
+    "submit_button": "Invia",
+    "thank_you": "Grazie per il tuo feedback!",
+    "close_button": "Chiudi"
+  }
+}
