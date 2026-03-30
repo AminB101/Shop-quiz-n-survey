@@ -1,0 +1,69 @@
+{
+  "quiz": {
+    "title": "Encontre o Seu Estilo Perfeito",
+    "subtitle": "Responda algumas perguntas e recomendaremos produtos especialmente para si",
+    "start_button": "Iniciar Quiz",
+    "next_button": "Seguinte",
+    "back_button": "Anterior",
+    "submit_button": "Ver As Minhas Recomendações",
+    "email_label": "Introduza o seu e-mail para guardar os resultados (opcional)",
+    "email_placeholder": "o-seu@email.pt",
+    "results_title": "O Seu Perfil de Estilo",
+    "results_subtitle": "Encontrámos produtos que correspondem ao seu estilo",
+    "no_results": "Nenhum produto encontrado. Tente ajustar as suas respostas.",
+    "loading": "A carregar as suas recomendações...",
+    "error": "Ocorreu um erro. Por favor, tente novamente.",
+    "view_product": "Ver",
+    "questions": [
+      {
+        "id": "style",
+        "text": "Qual o estilo de design de interiores que mais lhe agrada?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Moderno" },
+          { "id": "rustic", "label": "Rústico" },
+          { "id": "coastal", "label": "Costeiro" },
+          { "id": "minimalist", "label": "Minimalista" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Escandinavo" },
+          { "id": "industrial", "label": "Industrial" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Que divisão está a decorar?",
+        "options": [
+          { "id": "living", "label": "Sala de Estar" },
+          { "id": "bedroom", "label": "Quarto" },
+          { "id": "kitchen", "label": "Cozinha" },
+          { "id": "office", "label": "Escritório Doméstico" },
+          { "id": "bathroom", "label": "Casa de Banho" },
+          { "id": "entryway", "label": "Hall de Entrada" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "Qual é o seu orçamento?",
+        "options": [
+          { "id": "under-50", "label": "Menos de 50 €" },
+          { "id": "50-150", "label": "50 € – 150 €" },
+          { "id": "150-300", "label": "150 € – 300 €" },
+          { "id": "over-300", "label": "Mais de 300 €" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Inquérito Rápido",
+    "submit_button": "Enviar",
+    "thank_you": "Obrigado pelo seu feedback!",
+    "close_button": "Fechar"
+  },
+  "exit_survey": {
+    "title": "Espere! Antes de sair...",
+    "question": "O que o impediu de comprar hoje?",
+    "options": ["Só estou a ver", "Preços demasiado altos", "Não encontrei o que procurava", "Voltarei mais tarde"],
+    "thank_you": "Obrigado! Continuaremos a melhorar.",
+    "close": "×"
+  }
+}

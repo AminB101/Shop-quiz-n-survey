@@ -1,0 +1,69 @@
+{
+  "quiz": {
+    "title": "あなたにぴったりのスタイルを見つけよう",
+    "subtitle": "いくつかの質問に答えて、あなたにおすすめの商品をご提案します",
+    "start_button": "クイズを始める",
+    "next_button": "次へ",
+    "back_button": "戻る",
+    "submit_button": "おすすめを見る",
+    "email_label": "結果を保存するにはメールアドレスを入力してください（任意）",
+    "email_placeholder": "your@email.jp",
+    "results_title": "あなたのスタイルプロフィール",
+    "results_subtitle": "あなたのスタイルに合った商品が見つかりました",
+    "no_results": "条件に合う商品が見つかりませんでした。回答を変えてみてください。",
+    "loading": "おすすめを読み込んでいます...",
+    "error": "エラーが発生しました。もう一度お試しください。",
+    "view_product": "見る",
+    "questions": [
+      {
+        "id": "style",
+        "text": "どのインテリアスタイルが最も好きですか？",
+        "options": [
+          { "id": "japandi", "label": "ジャパンディ" },
+          { "id": "modern", "label": "モダン" },
+          { "id": "rustic", "label": "ラスティック" },
+          { "id": "coastal", "label": "コースタル" },
+          { "id": "minimalist", "label": "ミニマリスト" },
+          { "id": "boho", "label": "ボホ" },
+          { "id": "scandinavian", "label": "スカンジナビアン" },
+          { "id": "industrial", "label": "インダストリアル" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "どの部屋を飾りますか？",
+        "options": [
+          { "id": "living", "label": "リビングルーム" },
+          { "id": "bedroom", "label": "ベッドルーム" },
+          { "id": "kitchen", "label": "キッチン" },
+          { "id": "office", "label": "ホームオフィス" },
+          { "id": "bathroom", "label": "バスルーム" },
+          { "id": "entryway", "label": "玄関" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "ご予算はどのくらいですか？",
+        "options": [
+          { "id": "under-50", "label": "$50未満" },
+          { "id": "50-150", "label": "$50 〜 $150" },
+          { "id": "150-300", "label": "$150 〜 $300" },
+          { "id": "over-300", "label": "$300以上" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "簡単なアンケート",
+    "submit_button": "送信",
+    "thank_you": "ご回答ありがとうございます！",
+    "close_button": "閉じる"
+  },
+  "exit_survey": {
+    "title": "ちょっと待って！去る前に...",
+    "question": "今日購入しなかった理由は何ですか？",
+    "options": ["見ているだけです", "価格が高すぎる", "欲しいものが見つからなかった", "また後で来ます"],
+    "thank_you": "ありがとうございます！改善を続けます。",
+    "close": "×"
+  }
+}

@@ -37,7 +37,7 @@ export default async function handler(req, res) {
 
         // POST: Save Survey Response
         if (req.method === 'POST') {
-            const { surveyId, type, action, response, url, details } = req.body;
+            const { surveyId, type, action, response, url, details, locale } = req.body;
 
             const values = [[
                 new Date().toISOString(),
@@ -46,12 +46,13 @@ export default async function handler(req, res) {
                 action || 'view',
                 typeof response === 'object' ? JSON.stringify(response) : response || '',
                 details || '',
-                url || ''
+                url || '',
+                locale || ''
             ]];
 
             await sheets.spreadsheets.values.append({
                 spreadsheetId,
-                range: 'Sheet1!A:G',
+                range: 'Sheet1!A:H',
                 valueInputOption: 'USER_ENTERED',
                 requestBody: { values },
             });
@@ -68,7 +69,7 @@ export default async function handler(req, res) {
 
             const rows = result.data.values || [];
             // Transform rows to objects
-            const headers = ['timestamp', 'surveyId', 'type', 'action', 'response', 'details', 'url'];
+            const headers = ['timestamp', 'surveyId', 'type', 'action', 'response', 'details', 'url', 'locale'];
             const data = rows.slice(1).map(row => {
                 const obj = {};
                 headers.forEach((h, i) => {

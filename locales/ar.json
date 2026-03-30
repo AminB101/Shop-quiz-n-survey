@@ -1,0 +1,69 @@
+{
+  "quiz": {
+    "title": "اعثر على أسلوبك المثالي",
+    "subtitle": "أجب على بعض الأسئلة وسنوصي لك بمنتجات مناسبة تمامًا",
+    "start_button": "ابدأ الاختبار",
+    "next_button": "التالي",
+    "back_button": "السابق",
+    "submit_button": "اعرض توصياتي",
+    "email_label": "أدخل بريدك الإلكتروني لحفظ النتائج (اختياري)",
+    "email_placeholder": "بريدك@email.com",
+    "results_title": "ملفك الشخصي للأسلوب",
+    "results_subtitle": "وجدنا منتجات تناسب أسلوبك",
+    "no_results": "لم يتم العثور على منتجات مطابقة. حاول تعديل إجاباتك.",
+    "loading": "جارٍ تحميل توصياتك...",
+    "error": "حدث خطأ ما. يرجى المحاولة مجددًا.",
+    "view_product": "عرض",
+    "questions": [
+      {
+        "id": "style",
+        "text": "ما أسلوب التصميم الداخلي الذي يستهويك أكثر؟",
+        "options": [
+          { "id": "japandi", "label": "ياباندي" },
+          { "id": "modern", "label": "عصري" },
+          { "id": "rustic", "label": "ريفي" },
+          { "id": "coastal", "label": "ساحلي" },
+          { "id": "minimalist", "label": "بسيط" },
+          { "id": "boho", "label": "بوهيمي" },
+          { "id": "scandinavian", "label": "إسكندنافي" },
+          { "id": "industrial", "label": "صناعي" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "أي غرفة تقوم بتزيينها؟",
+        "options": [
+          { "id": "living", "label": "غرفة المعيشة" },
+          { "id": "bedroom", "label": "غرفة النوم" },
+          { "id": "kitchen", "label": "المطبخ" },
+          { "id": "office", "label": "مكتب منزلي" },
+          { "id": "bathroom", "label": "الحمام" },
+          { "id": "entryway", "label": "مدخل المنزل" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "ما هي ميزانيتك؟",
+        "options": [
+          { "id": "under-50", "label": "أقل من 50$" },
+          { "id": "50-150", "label": "50$ – 150$" },
+          { "id": "150-300", "label": "150$ – 300$" },
+          { "id": "over-300", "label": "أكثر من 300$" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "استطلاع سريع",
+    "submit_button": "إرسال",
+    "thank_you": "شكرًا على ملاحظاتك!",
+    "close_button": "إغلاق"
+  },
+  "exit_survey": {
+    "title": "انتظر! قبل أن تغادر...",
+    "question": "ما الذي منعك من التسوق اليوم؟",
+    "options": ["أنا فقط أتصفح", "الأسعار مرتفعة جداً", "لم أجد ما أبحث عنه", "سأعود لاحقاً"],
+    "thank_you": "شكراً! سنواصل التحسين.",
+    "close": "×"
+  }
+}

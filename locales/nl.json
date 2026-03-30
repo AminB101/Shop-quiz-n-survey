@@ -1,0 +1,69 @@
+{
+  "quiz": {
+    "title": "Vind Uw Perfecte Stijl",
+    "subtitle": "Beantwoord een paar vragen en we bevelen producten speciaal voor u aan",
+    "start_button": "Quiz starten",
+    "next_button": "Volgende",
+    "back_button": "Terug",
+    "submit_button": "Mijn aanbevelingen bekijken",
+    "email_label": "Voer uw e-mail in om resultaten op te slaan (optioneel)",
+    "email_placeholder": "uw@email.nl",
+    "results_title": "Uw Stijlprofiel",
+    "results_subtitle": "We hebben producten gevonden die bij uw stijl passen",
+    "no_results": "Geen overeenkomende producten gevonden. Pas uw antwoorden aan.",
+    "loading": "Uw aanbevelingen worden geladen...",
+    "error": "Er is iets misgegaan. Probeer het opnieuw.",
+    "view_product": "Bekijken",
+    "questions": [
+      {
+        "id": "style",
+        "text": "Welke interieurstijl spreekt u het meest aan?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Modern" },
+          { "id": "rustic", "label": "Rustiek" },
+          { "id": "coastal", "label": "Kustlijn" },
+          { "id": "minimalist", "label": "Minimalistisch" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Scandinavisch" },
+          { "id": "industrial", "label": "Industrieel" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Welke kamer richt u in?",
+        "options": [
+          { "id": "living", "label": "Woonkamer" },
+          { "id": "bedroom", "label": "Slaapkamer" },
+          { "id": "kitchen", "label": "Keuken" },
+          { "id": "office", "label": "Thuiskantoor" },
+          { "id": "bathroom", "label": "Badkamer" },
+          { "id": "entryway", "label": "Hal" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "Wat is uw budget?",
+        "options": [
+          { "id": "under-50", "label": "Minder dan €50" },
+          { "id": "50-150", "label": "€50 – €150" },
+          { "id": "150-300", "label": "€150 – €300" },
+          { "id": "over-300", "label": "Meer dan €300" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Korte Enquête",
+    "submit_button": "Verzenden",
+    "thank_you": "Bedankt voor uw feedback!",
+    "close_button": "Sluiten"
+  },
+  "exit_survey": {
+    "title": "Wacht! Voordat u weggaat...",
+    "question": "Wat weerhield u er vandaag van om te winkelen?",
+    "options": ["Ik kijk alleen maar", "Prijzen te hoog", "Kon niet vinden wat ik zocht", "Kom later terug"],
+    "thank_you": "Dank u! We blijven verbeteren.",
+    "close": "×"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "quiz": {
+    "title": "מצא את הסגנון המושלם שלך",
+    "subtitle": "ענה על כמה שאלות ונמליץ לך על מוצרים שמותאמים בדיוק עבורך",
+    "start_button": "התחל את השאלון",
+    "next_button": "הבא",
+    "back_button": "הקודם",
+    "submit_button": "הצג את ההמלצות שלי",
+    "email_label": "הכנס את כתובת האימייל שלך לשמירת התוצאות (אופציונלי)",
+    "email_placeholder": "שלך@email.co.il",
+    "results_title": "פרופיל הסגנון שלך",
+    "results_subtitle": "מצאנו מוצרים שמתאימים לסגנון שלך",
+    "no_results": "לא נמצאו מוצרים מתאימים. נסה לשנות את תשובותיך.",
+    "loading": "טוען את ההמלצות שלך...",
+    "error": "משהו השתבש. אנא נסה שוב.",
+    "view_product": "צפה",
+    "questions": [
+      {
+        "id": "style",
+        "text": "איזה סגנון עיצוב פנים מושך אותך ביותר?",
+        "options": [
+          { "id": "japandi", "label": "ג'אפנדי" },
+          { "id": "modern", "label": "מודרני" },
+          { "id": "rustic", "label": "כפרי" },
+          { "id": "coastal", "label": "חופי" },
+          { "id": "minimalist", "label": "מינימליסטי" },
+          { "id": "boho", "label": "בוהו" },
+          { "id": "scandinavian", "label": "סקנדינבי" },
+          { "id": "industrial", "label": "תעשייתי" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "איזה חדר אתה מעצב?",
+        "options": [
+          { "id": "living", "label": "סלון" },
+          { "id": "bedroom", "label": "חדר שינה" },
+          { "id": "kitchen", "label": "מטבח" },
+          { "id": "office", "label": "משרד ביתי" },
+          { "id": "bathroom", "label": "חדר אמבטיה" },
+          { "id": "entryway", "label": "כניסה" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "מה התקציב שלך?",
+        "options": [
+          { "id": "under-50", "label": "פחות מ-$50" },
+          { "id": "50-150", "label": "$50 – $150" },
+          { "id": "150-300", "label": "$150 – $300" },
+          { "id": "over-300", "label": "יותר מ-$300" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "סקר מהיר",
+    "submit_button": "שלח",
+    "thank_you": "תודה על המשוב שלך!",
+    "close_button": "סגור"
+  },
+  "exit_survey": {
+    "title": "רגע! לפני שאתה עוזב...",
+    "question": "מה מנע ממך לקנות היום?",
+    "options": ["רק גולש", "המחירים גבוהים מדי", "לא מצאתי את מה שרציתי", "אחזור מאוחר יותר"],
+    "thank_you": "תודה! נמשיך לשפר.",
+    "close": "×"
+  }
+}
