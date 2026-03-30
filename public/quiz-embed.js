@@ -38,19 +38,29 @@
         return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    /* ── RTL languages ───────────────────────────────────────────── */
+
+    var RTL_LOCALES = { ar: true, he: true };
+
+    function isRTL(locale) {
+        var base = locale.toLowerCase().split(/[-_]/)[0];
+        return !!RTL_LOCALES[base];
+    }
+
     /* ── locale detection ────────────────────────────────────────── */
 
     function getLocale() {
         // 1. Shopify JS object (most reliable on Shopify stores)
+        //    Shopify.locale is already the full BCP-47 tag, e.g. "pt-BR", "es"
         if (window.Shopify && window.Shopify.locale) {
             return window.Shopify.locale;
         }
-        // 2. HTML lang attribute (Shopify sets this via Liquid {{ request.locale.iso_code }})
+        // 2. HTML lang attribute set by Shopify via {{ request.locale.iso_code }}
         var htmlLang = document.documentElement.lang;
         if (htmlLang && htmlLang !== 'und' && htmlLang.length >= 2) {
             return htmlLang;
         }
-        // 3. Browser language
+        // 3. Browser language (preserves full tags like "pt-BR")
         return navigator.language || navigator.userLanguage || 'en';
     }
 
@@ -76,8 +86,8 @@
     /* ── fetch translations ──────────────────────────────────────── */
 
     function loadTranslations(locale) {
-        var lang = locale.toLowerCase().split(/[-_]/)[0];
-        return fetch(API_BASE + '/api/quiz-translations?locale=' + encodeURIComponent(lang))
+        // Pass the full locale tag so the API can distinguish pt-BR vs pt-PT, etc.
+        return fetch(API_BASE + '/api/quiz-translations?locale=' + encodeURIComponent(locale))
             .then(function (r) { return r.json(); })
             .catch(function () { return null; });
     }
@@ -93,6 +103,10 @@
         this.step = 0;               // 0 = intro, 1..n = questions, n+1 = email
         this.answers = [];
         this.questions = this.t.questions || [];
+        // Apply RTL direction for Arabic / Hebrew
+        if (isRTL(config.locale)) {
+            this.el.setAttribute('dir', 'rtl');
+        }
         this._render();
     }
 
@@ -295,6 +309,10 @@
         this.el = container;
         this.t = translations.survey;
         this.config = config;
+        // Apply RTL direction for Arabic / Hebrew
+        if (isRTL(config.locale)) {
+            this.el.setAttribute('dir', 'rtl');
+        }
         this._render();
         this._logView();
     }

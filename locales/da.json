@@ -1,0 +1,62 @@
+{
+  "quiz": {
+    "title": "Find Din Perfekte Stil",
+    "subtitle": "Besvar nogle spørgsmål, så anbefaler vi produkter, der passer præcis til dig",
+    "start_button": "Start Quiz",
+    "next_button": "Næste",
+    "back_button": "Tilbage",
+    "submit_button": "Se Mine Anbefalinger",
+    "email_label": "Indtast din e-mail for at gemme resultater (valgfrit)",
+    "email_placeholder": "din@email.dk",
+    "results_title": "Din Stilprofil",
+    "results_subtitle": "Vi fandt produkter, der matcher din stil",
+    "no_results": "Ingen matchende produkter fundet. Prøv at justere dine svar.",
+    "loading": "Indlæser dine anbefalinger...",
+    "error": "Noget gik galt. Prøv venligst igen.",
+    "view_product": "Se",
+    "questions": [
+      {
+        "id": "style",
+        "text": "Hvilken indretningsstil tiltaler dig mest?",
+        "options": [
+          { "id": "japandi", "label": "Japandi" },
+          { "id": "modern", "label": "Moderne" },
+          { "id": "rustic", "label": "Rustik" },
+          { "id": "coastal", "label": "Kystinspireret" },
+          { "id": "minimalist", "label": "Minimalistisk" },
+          { "id": "boho", "label": "Boho" },
+          { "id": "scandinavian", "label": "Skandinavisk" },
+          { "id": "industrial", "label": "Industriel" }
+        ]
+      },
+      {
+        "id": "room",
+        "text": "Hvilket rum indretter du?",
+        "options": [
+          { "id": "living", "label": "Stue" },
+          { "id": "bedroom", "label": "Soveværelse" },
+          { "id": "kitchen", "label": "Køkken" },
+          { "id": "office", "label": "Hjemmekontor" },
+          { "id": "bathroom", "label": "Badeværelse" },
+          { "id": "entryway", "label": "Entre" }
+        ]
+      },
+      {
+        "id": "budget",
+        "text": "Hvad er dit budget?",
+        "options": [
+          { "id": "under-50", "label": "Under $50" },
+          { "id": "50-150", "label": "$50 – $150" },
+          { "id": "150-300", "label": "$150 – $300" },
+          { "id": "over-300", "label": "Over $300" }
+        ]
+      }
+    ]
+  },
+  "survey": {
+    "title": "Hurtig Undersøgelse",
+    "submit_button": "Send",
+    "thank_you": "Tak for din feedback!",
+    "close_button": "Luk"
+  }
+}
