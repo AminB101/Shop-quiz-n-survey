@@ -58,5 +58,12 @@
     "submit_button": "Submit",
     "thank_you": "Thank you for your feedback!",
     "close_button": "Close"
+  },
+  "exit_survey": {
+    "title": "Wait! Before you go...",
+    "question": "What stopped you from shopping today?",
+    "options": ["Just browsing", "Prices too high", "Couldn't find what I wanted", "Will come back later"],
+    "thank_you": "Thank you! We'll keep improving.",
+    "close": "×"
   }
 }

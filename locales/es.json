@@ -58,5 +58,12 @@
     "submit_button": "Enviar",
     "thank_you": "¡Gracias por tu opinión!",
     "close_button": "Cerrar"
+  },
+  "exit_survey": {
+    "title": "¡Espera! Antes de irte...",
+    "question": "¿Qué te impidió comprar hoy?",
+    "options": ["Solo estaba mirando", "Los precios son muy altos", "No encontré lo que buscaba", "Volveré más tarde"],
+    "thank_you": "¡Gracias! Seguiremos mejorando.",
+    "close": "×"
   }
 }

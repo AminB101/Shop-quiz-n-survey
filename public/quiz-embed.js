@@ -380,6 +380,164 @@
     };
 
     /* ════════════════════════════════════════════════════════════════
+       EXIT-INTENT SURVEY WIDGET
+       Triggered when the visitor's mouse leaves the viewport (desktop)
+       or after a delay (mobile). Shows a translated overlay popup.
+       Uses sessionStorage to avoid showing more than once per session.
+    ════════════════════════════════════════════════════════════════ */
+
+    function ExitSurveyWidget(translations, config) {
+        this.t = translations.exit_survey;
+        this.config = config;
+        this._shown = false;
+        this._overlay = null;
+
+        if (!this.t) return; // no exit_survey translations available
+
+        var storageKey = '_sqz_exit_' + (config.surveyId || 'default');
+        if (sessionStorage.getItem(storageKey)) return; // already seen this session
+
+        var self = this;
+
+        // Desktop: fire when mouse leaves the browser viewport through the top
+        document.addEventListener('mouseleave', function (e) {
+            if (e.clientY <= 0 && !self._shown) {
+                self._show();
+            }
+        });
+
+        // Mobile / tablet: fire after 30 seconds of inactivity as a fallback
+        var mobileTimer = setTimeout(function () {
+            if (!self._shown) self._show();
+        }, 30000);
+
+        // Cancel the mobile timer once the desktop trigger fires
+        document.addEventListener('mouseleave', function () {
+            clearTimeout(mobileTimer);
+        }, { once: true });
+    }
+
+    ExitSurveyWidget.prototype._show = function () {
+        this._shown = true;
+        var self = this;
+        var t = this.t;
+        var rtl = isRTL(this.config.locale);
+        var dir = rtl ? 'rtl' : 'ltr';
+
+        var optsHtml = (t.options || []).map(function (opt) {
+            return '<button class="_sqz_eopt" data-value="' + escAttr(opt) + '" style="' +
+                'display:block;width:100%;text-align:' + (rtl ? 'right' : 'left') + ';' +
+                'padding:12px 16px;margin:8px 0;border:2px solid #e0e0e0;border-radius:6px;' +
+                'background:#fff;font-size:0.95em;cursor:pointer;font-family:inherit;' +
+                'transition:border-color .15s,background .15s;">' +
+                escHtml(opt) + '</button>';
+        }).join('');
+
+        // Full-screen overlay
+        var overlay = document.createElement('div');
+        overlay.id = '_sqz_exit_overlay';
+        overlay.setAttribute('dir', dir);
+        overlay.style.cssText = [
+            'position:fixed', 'inset:0', 'z-index:2147483647',
+            'background:rgba(0,0,0,0.55)',
+            'display:flex', 'align-items:center', 'justify-content:center',
+            'padding:16px', 'box-sizing:border-box', 'font-family:inherit'
+        ].join(';');
+
+        overlay.innerHTML =
+            '<div id="_sqz_exit_box" style="' +
+            'background:#fff;border-radius:12px;max-width:420px;width:100%;' +
+            'padding:32px 28px;position:relative;box-shadow:0 8px 40px rgba(0,0,0,0.2);' +
+            'box-sizing:border-box;">' +
+            // close button
+            '<button id="_sqz_exit_close" style="' +
+            'position:absolute;top:14px;' + (rtl ? 'left' : 'right') + ':16px;' +
+            'background:none;border:none;font-size:1.4em;cursor:pointer;color:#999;' +
+            'line-height:1;padding:0;" aria-label="Close">' + escHtml(t.close || '×') + '</button>' +
+            // title
+            '<h3 style="margin:0 0 10px;font-size:1.25em;line-height:1.3;">' + escHtml(t.title) + '</h3>' +
+            // question
+            '<p style="margin:0 0 16px;color:#444;font-size:0.95em;">' + escHtml(t.question) + '</p>' +
+            // options
+            '<div id="_sqz_eopts">' + optsHtml + '</div>' +
+            // thank-you message (hidden initially)
+            '<p id="_sqz_emsg" style="display:none;color:#2a7d4f;margin:14px 0 0;font-size:0.95em;text-align:center;">' +
+            escHtml(t.thank_you) + '</p>' +
+            '</div>';
+
+        document.body.appendChild(overlay);
+        this._overlay = overlay;
+
+        // Log view
+        this._logView();
+
+        // Close handlers
+        overlay.querySelector('#_sqz_exit_close').addEventListener('click', function () {
+            self._dismiss();
+        });
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) self._dismiss();
+        });
+
+        // Option click handlers
+        overlay.querySelectorAll('._sqz_eopt').forEach(function (btn) {
+            btn.addEventListener('mouseenter', function () { this.style.borderColor = '#222'; this.style.background = '#f5f5f5'; });
+            btn.addEventListener('mouseleave', function () { this.style.borderColor = '#e0e0e0'; this.style.background = '#fff'; });
+            btn.addEventListener('click', function () { self._submit(this.dataset.value); });
+        });
+    };
+
+    ExitSurveyWidget.prototype._submit = function (response) {
+        var cfg = this.config;
+        var overlay = this._overlay;
+
+        fetch(API_BASE + '/api/surveys', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                surveyId: cfg.surveyId || 'exit-intent',
+                type: 'exit_survey',
+                action: 'submit',
+                response: response,
+                locale: cfg.locale,
+                url: window.location.href
+            })
+        }).catch(function () { /* best-effort */ });
+
+        // Mark as seen so it won't show again this session
+        try { sessionStorage.setItem('_sqz_exit_' + (cfg.surveyId || 'default'), '1'); } catch (e) { /* */ }
+
+        // Show thank-you then auto-close
+        if (overlay) {
+            var optsEl = overlay.querySelector('#_sqz_eopts');
+            var msgEl = overlay.querySelector('#_sqz_emsg');
+            if (optsEl) optsEl.style.display = 'none';
+            if (msgEl) msgEl.style.display = 'block';
+            setTimeout(function () { overlay.remove(); }, 2000);
+        }
+    };
+
+    ExitSurveyWidget.prototype._dismiss = function () {
+        try { sessionStorage.setItem('_sqz_exit_' + (this.config.surveyId || 'default'), '1'); } catch (e) { /* */ }
+        if (this._overlay) this._overlay.remove();
+    };
+
+    ExitSurveyWidget.prototype._logView = function () {
+        var cfg = this.config;
+        fetch(API_BASE + '/api/surveys', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                surveyId: cfg.surveyId || 'exit-intent',
+                type: 'exit_survey',
+                action: 'view',
+                locale: cfg.locale,
+                url: window.location.href
+            })
+        }).catch(function () { /* best-effort */ });
+    };
+
+    /* ════════════════════════════════════════════════════════════════
        STYLE HELPERS
     ════════════════════════════════════════════════════════════════ */
 
@@ -447,8 +605,9 @@
     function init() {
         var quizEls = document.querySelectorAll('[data-shop-quiz]');
         var surveyEls = document.querySelectorAll('[data-shop-survey]');
+        var exitEls = document.querySelectorAll('[data-exit-survey]');
 
-        if (!quizEls.length && !surveyEls.length) return;
+        if (!quizEls.length && !surveyEls.length && !exitEls.length) return;
 
         var locale = getLocale();
 
@@ -476,6 +635,17 @@
                     locale: locale
                 });
             });
+
+            // Exit-intent: one per page.
+            // If [data-exit-survey] elements exist, use the first one for config.
+            // The widget self-manages display (mouseleave + mobile timer).
+            if (exitEls.length) {
+                var exitEl = exitEls[0];
+                new ExitSurveyWidget(translations, {
+                    surveyId: exitEl.dataset.surveyId || 'exit-intent',
+                    locale: locale
+                });
+            }
         });
     }
 

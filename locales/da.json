@@ -58,5 +58,12 @@
     "submit_button": "Send",
     "thank_you": "Tak for din feedback!",
     "close_button": "Luk"
+  },
+  "exit_survey": {
+    "title": "Vent! Inden du går...",
+    "question": "Hvad forhindrede dig i at handle i dag?",
+    "options": ["Jeg kigger bare", "Priserne er for høje", "Kunne ikke finde det, jeg ville have", "Vender tilbage senere"],
+    "thank_you": "Tak! Vi bliver ved med at forbedre os.",
+    "close": "×"
   }
 }

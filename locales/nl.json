@@ -58,5 +58,12 @@
     "submit_button": "Verzenden",
     "thank_you": "Bedankt voor uw feedback!",
     "close_button": "Sluiten"
+  },
+  "exit_survey": {
+    "title": "Wacht! Voordat u weggaat...",
+    "question": "Wat weerhield u er vandaag van om te winkelen?",
+    "options": ["Ik kijk alleen maar", "Prijzen te hoog", "Kon niet vinden wat ik zocht", "Kom later terug"],
+    "thank_you": "Dank u! We blijven verbeteren.",
+    "close": "×"
   }
 }
