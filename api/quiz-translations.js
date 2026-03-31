@@ -4,24 +4,22 @@
  * Usage: GET /api/quiz-translations?locale=es
  *        GET /api/quiz-translations?locale=pt-BR
  */
-const path = require('path');
-const fs = require('fs');
-
-// Maps a normalised locale code to its JSON filename (without .json)
-const LOCALE_FILE_MAP = {
-    'en':    'en.default',
-    'es':    'es',
-    'fr':    'fr',
-    'ar':    'ar',
-    'he':    'he',
-    'de':    'de',
-    'it':    'it',
-    'ja':    'ja',
-    'nl':    'nl',
-    'da':    'da',
-    'pt-br': 'pt-BR',
-    'pt-pt': 'pt-PT',
-    'pt':    'pt-BR',   // generic 'pt' defaults to Brazilian Portuguese
+// Keep translations bundled with the serverless function so deployment
+// never depends on reading locale JSON from the runtime filesystem.
+const LOCALE_TRANSLATIONS = {
+    en: require('../locales/en.default.json'),
+    es: require('../locales/es.json'),
+    fr: require('../locales/fr.json'),
+    ar: require('../locales/ar.json'),
+    he: require('../locales/he.json'),
+    de: require('../locales/de.json'),
+    it: require('../locales/it.json'),
+    ja: require('../locales/ja.json'),
+    nl: require('../locales/nl.json'),
+    da: require('../locales/da.json'),
+    'pt-br': require('../locales/pt-BR.json'),
+    'pt-pt': require('../locales/pt-PT.json'),
+    pt: require('../locales/pt-BR.json'),
 };
 
 /**
@@ -34,19 +32,13 @@ function resolveLocale(raw) {
     const lower = raw.toLowerCase();
 
     // Exact match first (handles pt-br, pt-pt, etc.)
-    if (LOCALE_FILE_MAP[lower]) return lower;
+    if (LOCALE_TRANSLATIONS[lower]) return lower;
 
     // Try just the base language code (e.g. "es" from "es-ES")
     const base = lower.split(/[-_]/)[0];
-    if (LOCALE_FILE_MAP[base]) return base;
+    if (LOCALE_TRANSLATIONS[base]) return base;
 
     return 'en'; // fallback
-}
-
-function readLocaleFile(localeKey) {
-    const filename = LOCALE_FILE_MAP[localeKey];
-    const filePath = path.join(process.cwd(), 'locales', `${filename}.json`);
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
 export default async function handler(req, res) {
@@ -66,15 +58,16 @@ export default async function handler(req, res) {
     const localeKey = resolveLocale(req.query.locale);
 
     try {
-        const translations = readLocaleFile(localeKey);
+        const translations = LOCALE_TRANSLATIONS[localeKey] || LOCALE_TRANSLATIONS.en;
 
         res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('X-Resolved-Locale', localeKey);
         return res.status(200).json(translations);
     } catch (err) {
         // Fallback to English if locale file is somehow missing
         try {
-            const fallback = readLocaleFile('en');
+            const fallback = LOCALE_TRANSLATIONS.en;
             return res.status(200).json(fallback);
         } catch (e) {
             return res.status(500).json({ error: 'Translations unavailable' });

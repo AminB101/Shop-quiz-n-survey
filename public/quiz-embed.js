@@ -88,7 +88,16 @@
     function loadTranslations(locale) {
         // Pass the full locale tag so the API can distinguish pt-BR vs pt-PT, etc.
         return fetch(API_BASE + '/api/quiz-translations?locale=' + encodeURIComponent(locale))
-            .then(function (r) { return r.json(); })
+            .then(function (r) {
+                if (!r.ok) throw new Error('Translations request failed');
+                return r.json();
+            })
+            .then(function (data) {
+                if (!data || !data.quiz || !data.survey) {
+                    throw new Error('Invalid translations payload');
+                }
+                return data;
+            })
             .catch(function () { return null; });
     }
 
