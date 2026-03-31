@@ -47,21 +47,45 @@
         return !!RTL_LOCALES[base];
     }
 
+    function normalizeLocaleTag(locale) {
+        if (!locale) return '';
+
+        var cleaned = String(locale).trim().replace(/_/g, '-');
+        if (!cleaned) return '';
+
+        var parts = cleaned.split('-').filter(Boolean);
+        if (!parts.length) return '';
+
+        if (parts.length === 1) {
+            return parts[0].toLowerCase();
+        }
+
+        return parts[0].toLowerCase() + '-' + parts[1].toLowerCase();
+    }
+
     /* ── locale detection ────────────────────────────────────────── */
 
     function getLocale() {
-        // 1. Shopify JS object (most reliable on Shopify stores)
-        //    Shopify.locale is already the full BCP-47 tag, e.g. "pt-BR", "es"
-        if (window.Shopify && window.Shopify.locale) {
-            return window.Shopify.locale;
+        // 1. Shopify localized route. On storefronts like /es-es/... this is
+        // the most reliable signal for the visitor-facing language.
+        var pathMatch = window.location.pathname.match(/^\/([a-z]{2}(?:-[a-z]{2})?)(?:\/|$)/i);
+        if (pathMatch && pathMatch[1]) {
+            return normalizeLocaleTag(pathMatch[1]);
         }
-        // 2. HTML lang attribute set by Shopify via {{ request.locale.iso_code }}
+
+        // 2. HTML lang attribute set by Shopify via request.locale.iso_code.
         var htmlLang = document.documentElement.lang;
         if (htmlLang && htmlLang !== 'und' && htmlLang.length >= 2) {
-            return htmlLang;
+            return normalizeLocaleTag(htmlLang);
         }
-        // 3. Browser language (preserves full tags like "pt-BR")
-        return navigator.language || navigator.userLanguage || 'en';
+
+        // 3. Shopify JS object. Useful fallback, but can be stale on translated URLs.
+        if (window.Shopify && window.Shopify.locale) {
+            return normalizeLocaleTag(window.Shopify.locale);
+        }
+
+        // 4. Browser language.
+        return normalizeLocaleTag(navigator.language || navigator.userLanguage || 'en') || 'en';
     }
 
     /* ── derive API base from this script's src ──────────────────── */
@@ -88,7 +112,16 @@
     function loadTranslations(locale) {
         // Pass the full locale tag so the API can distinguish pt-BR vs pt-PT, etc.
         return fetch(API_BASE + '/api/quiz-translations?locale=' + encodeURIComponent(locale))
-            .then(function (r) { return r.json(); })
+            .then(function (r) {
+                if (!r.ok) throw new Error('Translations request failed');
+                return r.json();
+            })
+            .then(function (data) {
+                if (!data || !data.quiz || !data.survey) {
+                    throw new Error('Invalid translations payload');
+                }
+                return data;
+            })
             .catch(function () { return null; });
     }
 
